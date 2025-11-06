@@ -1,0 +1,84 @@
+:root {
+  --bg: #0f172a;
+  --panel: #111827;
+  --text: #e5e7eb;
+  --muted: #9ca3af;
+  --accent: #2563eb;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, "Helvetica Neue", Arial, "Noto Sans", "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji", sans-serif;
+}
+
+.header {
+  padding: 1rem 1.25rem;
+  border-bottom: 1px solid #1f2937;
+}
+h1 { margin: 0 0 .5rem 0; font-size: 1.25rem; }
+.header p { margin: 0 0 .75rem 0; color: var(--muted); }
+
+#shuffle {
+  background: var(--accent);
+  color: white;
+  border: none;
+  border-radius: .5rem;
+  padding: .5rem .75rem;
+  cursor: pointer;
+}
+#shuffle:hover { filter: brightness(1.05); }
+
+main { padding: 1rem 1.25rem 2rem; }
+
+/* Bandeau des pièces */
+#pieces {
+  background: var(--panel);
+  border: 1px solid #1f2937;
+  border-radius: .75rem;
+  padding: .75rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: .75rem;
+  align-items: center;
+  justify-content: center;
+  min-height: 180px;
+}
+
+/* Cadre identique pour chaque pièce */
+.tile {
+  width: 160px;       /* taille identique pour toutes les pièces */
+  height: 160px;
+  border-radius: .5rem;
+  background: transparent;      /* ou #fff si tu veux un fond clair */
+  box-shadow: none;              /* ajoute une ombre si tu veux */
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: grab;
+  user-select: none;
+}
+
+.tile:active { cursor: grabbing; }
+.tile.dragging { opacity: .95; }
+
+/* L'image s'adapte au cadre sans déformation ni rognage */
+.tile img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;      /* garde les proportions */
+  display: block;
+
+  /* Neutralise des règles globales éventuelles (frameworks) */
+  max-width: none;
+  max-height: none;
+
+  /* Confort drag */
+  -webkit-user-drag: none;
+  user-select: none;
+  pointer-events: none;     /* évite de “prendre” l’image au lieu du cadre */
+}

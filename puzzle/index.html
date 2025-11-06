@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Mini puzzle - jQuery UI Draggable</title>
+
+    <!-- jQuery UI CSS -->
+    <link
+      rel="stylesheet"
+      href="https://code.jquery.com/ui/1.13.2/themes/base/jquery-ui.css"
+    />
+
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <header class="header">
+      <h1>Mini puzzle (drag & drop avec jQuery UI)</h1>
+      <p>Pièces dans des cadres identiques, déplaçables. Pas de vérification finale.</p>
+      <button id="shuffle">Mélanger l’ordre</button>
+    </header>
+
+    <main>
+      <section id="pieces" aria-label="Pièces du puzzle">
+        <div class="tile"><img src="images/piece1.png" alt="Pièce 1" /></div>
+        <div class="tile"><img src="images/piece2.png" alt="Pièce 2" /></div>
+        <div class="tile"><img src="images/piece3.png" alt="Pièce 3" /></div>
+        <div class="tile"><img src="images/piece4.png" alt="Pièce 4" /></div>
+        <div class="tile"><img src="images/piece5.png" alt="Pièce 5" /></div>
+        <div class="tile"><img src="images/piece6.png" alt="Pièce 6" /></div>
+      </section>
+    </main>
+
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://code.jquery.com/ui/1.13.2/jquery-ui.min.js"></script>
+
+    <script src="./app.js"></script>
+  </body>
+</html>
