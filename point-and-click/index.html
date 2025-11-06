@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Point & Click - GTA 5</title>
+
+    <link href="https://fonts.cdnfonts.com/css/pricedown" rel="stylesheet" />
+
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+
+    <audio id="sfx_wasted" preload="auto">
+      <source src="audio/wasted.mp3" type="audio/mpeg" />
+    </audio>
+    <audio id="sfx_pick" preload="auto">
+      <source src="audio/pick.mp3" type="audio/mpeg" />
+    </audio>
+    <audio id="sfx_win" preload="auto">
+      <source src="audio/win.mp3" type="audio/mpeg" />
+    </audio>
+
+    <div id="scene" role="application" aria-label="Scène GTA V">
+      <div class="world" aria-hidden="false">
+
+        <img id="enemy" class="hotspot danger" src="images/enemy.png" alt="Ennemi" />
+        <img id="item" class="hotspot item" src="images/item.png" alt="Objet" />
+        <img id="exit" class="hotspot exit" src="images/exit.png" alt="Sortie" />
+      </div>
+
+     
+      <div id="wastedOverlay" class="overlay hidden" aria-hidden="true">
+        <div class="bars top"></div>
+        <div class="wastedText" aria-live="assertive">WASTED</div>
+        <div class="bars bottom"></div>
+      </div>
+
+    
+      <div id="winOverlay" class="overlay hidden" aria-hidden="true">
+        <div class="winText" aria-live="polite">Mission Passed!</div>
+      </div>
+
+      <div id="hud" aria-live="polite">
+        Ramasse le fusil  puis rejoins la sortie. évite de tuer ton pote !
+      </div>
+    </div>
+
+    <button id="reset" type="button" aria-label="Rejouer">Reset</button>
+
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="./app.js"></script>
+  </body>
+</html>
