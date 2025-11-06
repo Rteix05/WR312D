@@ -1,0 +1,147 @@
+:root {
+  --scene-w: 1280px;
+  --scene-h: 720px;
+  --hud-bg: rgba(0,0,0,.55);
+  --hud-text: #fff;
+  --wasted: #d60000;
+  --win: #f7c948;
+  --panel: rgba(0,0,0,.7);
+  --ring: rgba(255,255,255,.1);
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: #0f172a;
+  color: #e5e7eb;
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+}
+
+#scene {
+  width: var(--scene-w);
+  height: var(--scene-h);
+  margin: 24px auto 12px;
+  position: relative;
+  overflow: hidden;
+  background: #111 url("images/gta_scene.jpg") center/cover no-repeat;
+  border-radius: 12px;
+  box-shadow: 0 18px 44px rgba(0,0,0,.45), 0 0 0 1px rgba(255,255,255,.06) inset;
+}
+
+.world {
+  position: absolute;
+  inset: 0;
+  transition: filter .25s ease, transform .25s ease;
+}
+
+.hotspot {
+  position: absolute;
+  cursor: crosshair;
+  user-select: none;
+  -webkit-user-drag: none;
+  transition: transform .12s ease;
+}
+.hotspot:active { transform: scale(.98); }
+
+#enemy { left: 820px; top: 320px; width: 140px; height: auto; }
+#item  { left: 360px; top: 560px; width: 120px; height: auto; }
+#exit  { left: 1080px; top: 120px; width: 110px; height: auto; }
+
+.overlay {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+}
+.hidden { display: none; }
+
+#wastedOverlay { background: rgba(0,0,0,0); }
+
+#wastedOverlay .bars {
+  position: absolute;
+  left: 0; right: 0;
+  height: 22%;
+  background: #000;
+  opacity: 0;
+  animation: barsIn .8s ease forwards;
+}
+#wastedOverlay .bars.top { top: 0; }
+#wastedOverlay .bars.bottom { bottom: 0; }
+
+@keyframes barsIn {
+  0% { opacity: 0; transform: translateY(-30px); }
+  100% { opacity: .65; transform: translateY(0); }
+}
+
+.wastedText {
+  color: var(--wasted);
+  text-transform: uppercase;
+  font-size: 140px;
+  font-weight: 900;
+  letter-spacing: 2px;
+  text-shadow: 0 6px 0 rgba(0,0,0,.65), 0 0 24px rgba(214,0,0,.35);
+  opacity: 0;
+  transform: scale(.6) rotate(-2deg);
+  animation: wastedPop .9s cubic-bezier(.2,1,.2,1) .08s forwards;
+  font-family: 'Pricedown Bl', 'Pricedown', 'PriceDown', Impact, 'Arial Black', system-ui, sans-serif;
+  -webkit-text-stroke: 2px rgba(0,0,0,.6);
+}
+
+@keyframes wastedPop {
+  0% { opacity: 0; transform: scale(.6) rotate(-2deg); filter: blur(6px); }
+  60% { opacity: 1; transform: scale(1.08) rotate(0deg); filter: blur(0); }
+  100% { opacity: 1; transform: scale(1) rotate(0deg); }
+}
+
+#winOverlay { background: rgba(0,0,0,.25); }
+
+.winText {
+  color: var(--win);
+  font-weight: 900;
+  font-size: 80px;
+  text-shadow: 0 4px 0 rgba(0,0,0,.6), 0 0 24px rgba(247,201,72,.35);
+  opacity: 0;
+  transform: translateY(10px);
+  animation: winIn .5s ease forwards;
+  font-family: 'Pricedown Bl', 'Pricedown', 'PriceDown', Impact, 'Arial Black', system-ui, sans-serif;
+  -webkit-text-stroke: 1px rgba(0,0,0,.55);
+}
+
+@keyframes winIn {
+  to { opacity: 1; transform: translateY(0); }
+}
+
+#scene.is-wasted .world {
+  filter: grayscale(1) brightness(.7) blur(1px);
+}
+
+#hud {
+  position: absolute;
+  left: 12px;
+  bottom: 12px;
+  padding: 8px 12px;
+  background: var(--hud-bg);
+  color: var(--hud-text);
+  border-radius: 10px;
+  font-size: 14px;
+  box-shadow: 0 0 0 1px rgba(255,255,255,.08) inset;
+}
+
+#reset {
+  display: block;
+  width: var(--scene-w);
+  max-width: calc(100vw - 32px);
+  margin: 0 auto 24px;
+  padding: 10px 14px;
+  background: var(--panel);
+  color: #fff;
+  border: 1px solid var(--ring);
+  border-radius: 10px;
+  cursor: pointer;
+  transition: filter .12s ease, transform .06s ease;
+}
+#reset:hover { filter: brightness(1.06); }
+#reset:active { transform: translateY(1px); }
